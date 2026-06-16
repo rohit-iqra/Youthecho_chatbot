@@ -1,13 +1,45 @@
-YouthEcho is a mobile-based civic issue reporting platform designed to empower citizens, especially youth, to actively participate in improving their communities. The application provides a simple, user-friendly interface where users can report public problems directly from their smartphones. Each report captures essential details along with the user’s location, which is stored securely in a centralized cloud database for review and action by authorities.
+# YouthEcho: The Petition & Impact Engine
 
-The system integrates modern technologies such as React Native, Firebase, and Google Gemini AI to deliver a robust and intelligent solution. AI agents assist in tasks like formalizing complaints, generating summaries, writing thank-you notes, and answering help desk queries, making the platform interactive and efficient.
+YouthEcho is a full-stack mobile application built using React Native (Expo) and Firebase. It is designed to empower citizens and youth in Karachi to report urban issues safely, log complaints, and utilize multi-agent AI systems to intelligently route and process complaints for maximum civic impact.
 
-YouthEcho supports multiple user roles:
+## 📁 Project Structure & Architecture
 
-Citizens can report issues, track progress, and engage with the help desk.
+Here is the comprehensive breakdown of the project directories to help you navigate the codebase:
 
-Officers review complaints, assess severity, and update statuses.
-
-Super Admins manage officer sign-ups and oversee system operations.
-
-Parents can monitor their child’s reporting activity through a secure dashboard.
+```text
+├── app/                        # Main Application Root (Expo Router)
+│   ├── (tabs)/                 # Bottom Tab Navigation Layout
+│   │   ├── _layout.tsx         # Main tab navigator configuration
+│   │   ├── index.tsx           # Home screen / Feed
+│   │   ├── explore.tsx         # Explore petitions and issues
+│   │   ├── report.tsx          # Urban issue reporting form
+│   │   ├── progress.tsx        # Track filed complaint status
+│   │   ├── profile.tsx         # User profile and stats
+│   │   └── help.tsx            # Support and guidelines
+│   ├── Screens/                # Core Workflow Screens
+│   │   ├── LoginScreen.js      # Citizen / Admin login
+│   │   ├── RegisterScreen.js   # New user signup
+│   │   ├── AdminDashboard.js   # KMC / Authority review panel
+│   │   ├── PendingApproval.tsx # Account moderation screen
+│   │   └── RejectedScreen.js   # Account rejection handling
+│   ├── components/             # Localized components (e.g., LocationPicker)
+│   ├── context/                # Global AuthContext state management
+│   └── utils/                  # Core utility files (auth.js, firestore.js)
+├── assets/                     # Application branding, icons, and static images
+├── components/                 # Global Reusable UI Components (ThemedText, MapComponents)
+├── constants/                  # Application themes, colors, and styling rules
+├── context/                    # ReportContext for handling shared petition states
+├── hooks/                      # Custom hooks for handling themes and color schemes
+├── scripts/                    # Backend & Logic Automations
+│   └── agents/                 # Multi-Agent NLP & Processing System
+│       ├── index.js            # Orchestrator for the AI agents
+│       ├── creativeAgent.js    # Refines petition text for better impact
+│       ├── safetyAgent.js      # Moderates content and ensures child safety
+│       ├── reasoningAgent.js   # Evaluates urgency and impact metrics
+│       ├── qaAgent.js          # Cross-verifies input data integrity
+│       └── summarizationAgent.js# Generates condensed briefs for authorities
+├── firebaseConfig.js           # Firebase app initialization setup
+├── firestore.rules             # Database security rules for Firestore
+├── package.json                # Project dependencies and operational scripts
+└── README.md                   # Project documentation
+```
